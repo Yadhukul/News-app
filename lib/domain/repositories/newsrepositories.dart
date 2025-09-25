@@ -1,0 +1,11 @@
+import 'package:newsapp/data/datasources/remote/news_api_service.dart';
+import 'package:newsapp/data/models/newsmodel.dart';
+
+class Newsrepositories {
+  final NewsApiService apiService;
+  Newsrepositories({required this.apiService});
+
+  Future<NewsModel> getTopHeadlines({String country = 'us'}) {
+    return apiService.fetchTopHeadlines(country: country);
+  }
+}
